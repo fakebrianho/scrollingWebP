@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Scroll Scrub Image Sequence</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Canvas stays fixed in view */
+    .canvas-wrapper {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    canvas {
+      /* Scale canvas responsively */
+      max-width: 100vw;
+      max-height: 100vh;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* This just creates scroll space */
+    .scroll-spacer {
+      height: 4000px;
+      /* tweak to adjust how much scroll you want */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="canvas-wrapper">
+    <canvas id="sequence"></canvas>
+  </div>
+
+  <div class="scroll-spacer"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
